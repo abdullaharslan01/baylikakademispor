@@ -16,7 +16,7 @@
 <meta property="og:description" content="Eryaman'da birebir yüzme dersleri, Sincan'da çocuklar için taekwondo, Ankara'da kickboks.">
 <meta property="og:url" content="https://baylikakademispor.com/">
 <!-- TODO: og:image için 1200x630 paylaşım görseli hazırlanacak -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23d71920%22/%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2250%22 fill=%22%230d0f13%22/%3E%3Cpath d=%22M14 80c8-5 15-5 23 0s15 5 23 0 15-5 23 0 15 5 23 0v6c-8 5-15 5-23 0s-15-5-23 0-15 5-23 0-15-5-23 0z%22 fill=%22%2314b8cc%22/%3E%3Cpath d=%22M20 92c7-4 13-4 20 0s13 4 20 0 13-4 20 0 13 4 20 0%22 fill=%22none%22 stroke=%22%237ce6f1%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M63 40 55 60M62 44 46 49M62 44l15 8M55 60l-4 13M55 60l18-6 20-15%22/%3E%3C/g%3E%3Ccircle cx=%2268%22 cy=%2229%22 r=%227%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="icon" href="img/logo-kulup.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="fonts/big-shoulders-display-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,7 +68,7 @@
   if (/[?&]lite\b/.test(q)) mode = 'lite';
   if (/[?&]3d\b/.test(q) && gl) mode = 'try3d';
   d.className = mode + (weak ? ' weak' : '');
-  if (mode === 'try3d') ['models/yuzucu.glb', 'models/dovuscu.glb'].forEach(function (h) {
+  if (mode === 'try3d') ['models/yuzucu-q/kadin.gltf', 'models/yuzucu-q/erkek.gltf', 'models/yuzucu-q/hareket.glb', 'models/dovuscu.glb'].forEach(function (h) {
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.href = h; l.crossOrigin = 'anonymous'; document.head.appendChild(l);
   });
 })();
@@ -115,7 +115,7 @@ html.gl .lite-art{opacity:0;visibility:hidden;transition:opacity 1.2s ease,visib
   background:linear-gradient(180deg, rgba(4,10,16,.78), rgba(4,10,16,.5));
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.brand .logo{width:36px;height:36px}
+.brand .logo{width:38px;height:38px;border-radius:50%;display:block}
 .brand b{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.02em;text-transform:uppercase;display:none}
 .nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav a{font-size:13px;font-weight:700;text-decoration:none;padding:8px 9px;border-radius:999px;color:rgba(255,255,255,.82);transition:background .3s,color .3s}
@@ -154,6 +154,7 @@ html.gl .kb{--head-bg:rgba(12,12,14,.86);--head-shadow:0 30px 70px -30px rgba(21
 .card{border-radius:22px;padding:24px 22px;max-width:460px;position:relative}
 .card h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:28px;line-height:1.15;letter-spacing:.01em;margin-bottom:10px}
 .card p + p{margin-top:10px}
+.card .tag + h3{padding-right:46px}                 /* uzun başlık sağ üstteki metre etiketinin altına girmesin */
 .tag{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;letter-spacing:.08em;opacity:.7}
 
 /* Görünür olunca belirme */
@@ -224,6 +225,40 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .bubbles i{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:up 9s linear infinite}
 @keyframes up{to{transform:translateY(-120vh)}}
 
+/* Yüzme bilgi paneli: sade, düz, okunaklı (3D sahnenin üstünde dolu zemin) */
+.bilgi{margin-top:4vh;background:rgba(4,24,36,.96);border:1px solid rgba(124,230,241,.22);border-radius:26px;padding:clamp(22px,4vw,44px);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.bilgi-head h3{font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.2;letter-spacing:-.01em}
+.bilgi-head p{margin-top:8px;max-width:620px;opacity:.82}
+.bilgi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:26px}
+.bilgi h4{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sea-hi);margin-bottom:8px}
+.ozet{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.ozet div{padding:14px 0;border-top:1px solid rgba(124,230,241,.16)}
+.ozet dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.ozet dd{margin-top:3px;font-size:16px;font-weight:700;line-height:1.4}
+.kampanya{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);font-size:15px;line-height:1.45}
+.kampanya b{display:block;font-size:17px;color:#7df0a8;margin-bottom:2px}
+.canta{display:flex;flex-wrap:wrap;gap:8px}
+.canta li{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:700}
+.sss details{border-top:1px solid rgba(124,230,241,.16)}
+.sss details:last-child{border-bottom:1px solid rgba(124,230,241,.16)}
+.sss summary{position:relative;display:flex;align-items:center;min-height:56px;padding:12px 36px 12px 0;font-size:17px;font-weight:800;line-height:1.35;cursor:pointer;list-style:none}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;line-height:1;color:var(--sea-hi)}
+.sss details[open] summary::after{content:"–"}
+.sss details p{padding:0 0 18px;max-width:60ch;opacity:.86}
+.sss details a{font-weight:800;color:var(--sea-hi)}
+@media (min-width:900px){.bilgi-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}}
+.bilgi h4 + .canta + h4{margin-top:28px}
+/* Taekwondo: açık zemin, kırmızı vurgu */
+.tkd .bilgi{margin-top:10vh;background:rgba(255,255,255,.97);color:var(--ink);border-color:rgba(13,15,19,.08);box-shadow:0 30px 60px -34px rgba(0,0,0,.4)}
+.tkd .bilgi h4,.tkd .sss summary::after,.tkd .sss details a{color:var(--red)}
+.tkd .sss details,.tkd .sss details:last-child{border-color:rgba(13,15,19,.12)}
+.tkd .canta li{border-color:rgba(13,15,19,.22)}
+/* Kickboks: koyu zemin, kırmızı vurgu */
+.kb .bilgi{margin-top:10vh;background:rgba(14,14,16,.95);border-color:rgba(255,74,83,.3);box-shadow:0 30px 70px -30px rgba(215,25,32,.4)}
+.kb .bilgi h4,.kb .sss summary::after,.kb .sss details a{color:var(--red-hi)}
+.kb .sss details,.kb .sss details:last-child{border-color:rgba(255,74,83,.22)}
+
 /* ---------- 4. GEÇİŞ ---------- */
 .bridge{min-height:120vh;display:grid;place-items:center;padding-top:10vh;padding-bottom:10vh}
 .bridge::before{background:linear-gradient(180deg,#06364a 0%,#5fb8c9 45%,var(--paper) 80%)}
@@ -248,7 +283,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .tkd .card h3{color:var(--ink)}
 .hours{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
 .hours td{padding:9px 0;border-bottom:1px solid rgba(13,15,19,.08)}
-.hours td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.hours td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 .hours tr.today td{color:var(--red)}
 .open-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:#eef7f0;color:#0f6b2d}
 .open-badge.closed{background:#fbecec;color:#9b1218}
@@ -347,6 +382,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .g-pill small{display:block;font-size:13px;color:#555;margin-top:3px}
 .marquee{margin-top:26px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .track{display:flex;gap:16px;width:max-content;padding:4px 0;will-change:transform}
+.marquee[hidden]{display:none}
 .marquee{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .marquee.surukle{cursor:grabbing}
 .rv{flex:0 0 auto;width:min(78vw,340px);background:#fff;color:#1d1f23;border-radius:22px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px}
@@ -433,7 +469,44 @@ html.js [data-reveal].in{opacity:1;transform:none}
 .fab-wa{background:var(--wa);color:#fff}
 .fab-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
 .fab-cal{background:#0b6fa4}
-@media (max-width:520px){.fab{width:42px;height:42px}.fab svg{width:20px;height:20px}.fabs{gap:8px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media (max-width:520px){.fab{width:48px;height:48px}.fab svg{width:23px;height:23px}.fabs{gap:8px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom))}.fab-ig{display:none}.footer{padding-bottom:56px}}   /* telefonda yalnız WhatsApp düğmesi: içerik daha az kapanır */
+
+/* Sohbet tarzı randevu penceresi (sağ alttaki WhatsApp düğmesiyle açılır, sonunda WhatsApp'a yönlendirir) */
+.fab{position:relative}
+.rozet{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;background:#e5252c;color:#fff;font-size:12.5px;font-weight:800;line-height:1;border:2px solid #fff;animation:rozet 2.4s ease-in-out infinite}
+@keyframes rozet{0%,70%,100%{transform:none}80%{transform:scale(1.25)}90%{transform:scale(.95)}}
+.sohbet-bas a.dogrudan{margin-left:auto;font-size:12.5px;font-weight:700;color:#fff;opacity:.85;text-decoration:underline;white-space:nowrap}
+.sohbet-bas a.dogrudan + button{margin-left:4px}
+.fabs.show.gizle{transform:translateX(90px)}
+.sohbet{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:min(380px,calc(100vw - 28px));height:min(580px,calc(100vh - 90px));height:min(580px,calc(100dvh - 90px));
+  display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#efeae2;color:#111;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.25);transform-origin:100% 100%;animation:sohbetAc .25s cubic-bezier(.2,.8,.2,1)}
+.sohbet[hidden]{display:none}
+@keyframes sohbetAc{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.sohbet-bas{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;background:var(--ink);color:#fff}
+.sohbet-bas .logo{width:38px;height:38px;flex:0 0 auto;border-radius:50%}
+.sohbet-bas b{display:block;font-size:16px;line-height:1.2}
+.sohbet-bas small{display:block;font-size:12.5px;opacity:.7}
+.sohbet-bas button{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.sohbet-bas button:hover{background:rgba(255,255,255,.12)}
+.sohbet-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.balon{max-width:86%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.balon.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.balon.ben{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.balon.yaziyor{display:flex;gap:4px;padding:14px 14px}
+.balon.yaziyor i{width:7px;height:7px;border-radius:50%;background:#9aa0a6;animation:nokta 1s ease-in-out infinite}
+.balon.yaziyor i:nth-child(2){animation-delay:.15s}
+.balon.yaziyor i:nth-child(3){animation-delay:.3s}
+@keyframes nokta{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.sohbet-giris{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(0,0,0,.08);min-height:66px}
+.sohbet-giris input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1.5px solid rgba(0,0,0,.2);padding:8px 16px;font:inherit;font-size:16px;color:#111;background:#fff}
+.sohbet-giris button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(0,0,0,.2);background:#fff;color:#111;font:inherit;font-weight:700;font-size:14.5px;line-height:1.2;cursor:pointer;text-align:left}
+.sohbet-giris button:hover{background:#f3f3f3}
+.sohbet :focus-visible{outline:2px solid #128c4a;outline-offset:2px;border-radius:999px}
+.sohbet-giris input:focus-visible{outline:0;border-color:#128c4a}
+.sohbet-giris button.ana{background:var(--wa);border-color:var(--wa);color:var(--wa-ink);font-weight:800}
+.sohbet-giris button.tam{flex:1 1 100%;min-height:50px;font-size:16px}
+.sohbet-giris button svg{width:20px;height:20px}
+@media (max-width:520px){.sohbet{left:0;right:0;bottom:0;width:100%;height:min(640px,86vh);height:min(640px,86dvh);border-radius:22px 22px 0 0}}
 
 @media (min-width:760px){
   .branch-cards{grid-template-columns:repeat(3,1fr)}
@@ -469,7 +542,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
 
 <header class="topbar">
   <a class="brand" href="#hero" aria-label="Baylık Akademi ana sayfa">
-    <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+    <img class="logo" src="img/logo-kulup.jpg" alt="" width="38" height="38">
     <b>Baylık Akademi</b>
   </a>
   <nav class="nav" aria-label="Branşlar">
@@ -511,10 +584,9 @@ html.js [data-reveal].in{opacity:1;transform:none}
         <a class="btn btn-wa btn-xl" href="https://wa.me/905428980601?text=Merhaba%2C%20Bayl%C4%B1k%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın (yeni sekmede açılır)">
           <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp'tan Yaz
         </a>
-        <a class="btn btn-ghost" href="#randevu">Ön görüşme randevusu</a>
       </div>
-      <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Bayl%C4%B1k%20Akademi%20Spor%20Kul%C3%BCb%C3%BC%20Sincan%20Ankara" target="_blank" rel="noopener" aria-label="Google'da 5 üzerinden 4,7 puan, 107 yorum (yeni sekmede açılır)">
-        <span class="stars" aria-hidden="true">★★★★★</span> 4,7 · 107 Google yorumu
+      <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Bayl%C4%B1k%20Akademi%20Spor%20Kul%C3%BCb%C3%BC%20Sincan%20Ankara" target="_blank" rel="noopener" aria-label="Google'da 5 üzerinden 4,7 puan, 110 yorum (yeni sekmede açılır)">
+        <span class="stars" aria-hidden="true">★★★★★</span> 4,7 · 110 Google yorumu
       </a>
     </div>
     <a class="scroll-hint" href="#yuzme"><span>Kaydırın, atlasın</span><i aria-hidden="true"></i></a>
@@ -615,13 +687,83 @@ html.js [data-reveal].in{opacity:1;transform:none}
           <p>Kayıttan önce ön görüşme yapabilirsiniz. Havuzu görür, eğitmeninizle tanışır, sorularınızı yerinde sorarsınız.</p>
           <!-- Ücret bilgisi sitede yer almaz; ücret soranlar ön görüşme randevusuna yönlendirilir. -->
           <div class="btns">
-            <a class="btn btn-wa" href="#randevu" data-branch="Yüzme">
-              <svg aria-hidden="true"><use href="#i-wa"/></svg>Ön görüşme randevusu al
-            </a>
-            <a class="btn btn-ghost" href="https://wa.me/905428980601?text=Merhaba%2C%20y%C3%BCzme%20dersleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yüzme dersleri hakkında bilgi alın (yeni sekmede açılır)">Yüzme hakkında sor</a>
+            <a class="btn btn-wa" href="https://wa.me/905428980601?text=Merhaba%2C%20y%C3%BCzme%20dersleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yüzme dersleri hakkında bilgi alın (yeni sekmede açılır)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Yüzme hakkında sor</a>
           </div>
         </article>
       </div>
+
+      <!-- Yüzme bilgi paneli. Buradaki bilgiler sitenin başka yerlerinde ve kulübün Instagram duyurularında geçenlerden derlendi.
+           TODO (DEMO): Grup dersi, kadın/erkek eğitmen seçeneği, ders süresi ve "yanınızda olsun" listesi kulüple teyit edilecek.
+           "8 ders sonunda öğrenemezseniz +4 ders hediye" kampanyası kulübün 19 Kasım 2026 Instagram videosundan alındı; koşulları kulüple teyit edilecek.
+           12 ders paketi Abdullah'ın bilgisidir, kulüple teyit edilecek. Instagram'da "Eryaman–Batıkent" de geçiyor: ikinci havuz mu, sorulacak.
+           4 Aralık 2026'da kulübün Instagram hesaplarında girişsiz görünen gönderilerden eklenenler (hepsi kulübün kendi duyurusu, teyit edilecek):
+           birebir / 2 / 3 kişilik özel ders, çocuk ve kadın grup dersleri, Batıkent şubesi ve kadınlara özel saatler (21–28 Eylül 2026),
+           çocuk grupları 6–17 yaş haftada 2 gün ayda 8 ders (1 Temmuz 2026), su sıcaklığı Eryaman 28°C / Batıkent 30°C.
+           Bilerek eklenmeyenler: ücretler (grup 5.000–5.500 TL, servisli 7.500 TL) ve "millî takım geçmişine sahip antrenörler" ifadesi.
+           Sorulacaklar: en küçük yaş, gelinemeyen dersin telafisi, havuzların tam adı, servisli grup hâlâ var mı. -->
+      <section class="bilgi" aria-labelledby="bilgi-title" data-reveal>
+        <header class="bilgi-head">
+          <h3 id="bilgi-title">Yüzme dersleri hakkında bilmeniz gerekenler</h3>
+          <p>Kayıt olmadan önce en çok sorulanları tek yerde topladık. Aklınıza takılan başka bir şey olursa bize yazın.</p>
+        </header>
+
+        <div class="bilgi-grid">
+          <div>
+            <h4>Bir bakışta</h4>
+            <dl class="ozet">
+              <div><dt>Özel ders</dt><dd>Birebir, 2 ya da 3 kişilik</dd></div>
+              <div><dt>Paketler</dt><dd>8 ders<br>12 ders</dd></div>
+              <div><dt>Ders süresi</dt><dd>45 dakika</dd></div>
+              <div><dt>Grup dersleri</dt><dd>Çocuk grupları<br>Kadın grupları</dd></div>
+              <div><dt>Havuzlar</dt><dd>Eryaman (1-2 metro yanı)<br>Batıkent</dd></div>
+              <div><dt>Su sıcaklığı</dt><dd>28–30°C, kışın da sıcak</dd></div>
+              <div><dt>Eğitmen</dt><dd>Kadın ve erkek eğitmen seçeneği</dd></div>
+              <div><dt>Günler</dt><dd>Size uygun gün ve saatte</dd></div>
+              <div><dt>Çocuk grupları</dt><dd>6–17 yaş, haftada 2 gün</dd></div>
+              <div><dt>Kadınlara özel</dt><dd>Batıkent'te kadınlara özel saatler</dd></div>
+            </dl>
+
+            <p class="kampanya"><b>+4 ders hediye</b>8 dersin sonunda yüzmeyi öğrenemezseniz 4 ders bizden.</p>
+
+            <h4 style="margin-top:28px">Derse gelirken yanınızda olsun</h4>
+            <ul class="canta">
+              <li>Mayo ya da yüzücü şortu</li>
+              <li>Bone</li>
+              <li>Yüzücü gözlüğü</li>
+              <li>Havlu</li>
+              <li>Terlik</li>
+            </ul>
+          </div>
+
+          <div class="sss">
+            <h4>Sık sorulanlar</h4>
+            <details>
+              <summary>Hiç yüzme bilmiyorum, katılabilir miyim?</summary>
+              <p>Evet. Derslere sıfırdan başlıyoruz: önce suya alışma, sonra nefes, sonra denge. Eğitmeniniz ders boyunca havuzda, yanınızda oluyor.</p>
+            </details>
+            <details>
+              <summary>Kaç derste yüzmeyi öğrenirim?</summary>
+              <p>Bu kişiden kişiye değişir. Yaş, suyla daha önceki tecrübe ve derslere düzenli gelmek süreyi etkiler. Paketlerimiz 8 ve 12 derstir. 8 dersin sonunda yüzmeyi öğrenemezseniz 4 ders hediye ediyoruz.</p>
+            </details>
+            <details>
+              <summary>Sudan korkuyorum, yine de başlayabilir miyim?</summary>
+              <p>Başlayabilirsiniz. Su korkusu olan öğrencilerimizle ilk derslerde sadece suya alışma ve nefes üzerine çalışıyoruz, acele ettirmiyoruz.</p>
+            </details>
+            <details>
+              <summary>Havuz nerede, nasıl gelirim?</summary>
+              <p>Eryaman'da 1-2 metro istasyonunun hemen yanındaki kapalı havuzda ve Batıkent şubemizde ders yapıyoruz. <a href="https://www.google.com/maps/search/?api=1&amp;query=Eryaman%201-2%20Metro%20%C4%B0stasyonu%2C%20Etimesgut/Ankara" target="_blank" rel="noopener">Haritada göster ↗</a></p>
+            </details>
+            <details>
+              <summary>Ücret ne kadar?</summary>
+              <p>Ücret, ders türüne ve pakete göre değişiyor. Güncel bilgiyi ön görüşmede ya da WhatsApp'tan yazarak öğrenebilirsiniz.</p>
+            </details>
+            <details>
+              <summary>Nasıl kayıt olurum?</summary>
+              <p>Önce bir ön görüşme randevusu alıyorsunuz. Havuzu görüyor, eğitmeninizle tanışıyor, size uyan gün ve saati birlikte belirliyorsunuz. <a href="#randevu" data-branch="Yüzme">Ön görüşme randevusu al</a></p>
+            </details>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -694,9 +836,75 @@ html.js [data-reveal].in{opacity:1;transform:none}
             <dt>Ders günleri</dt><dd>Salı · Perşembe 17:30<br>Cumartesi 11:00</dd>
             <dt>Grup</dt><dd>Yaşa ve kuşağa göre</dd>
           </dl>
-          <a class="btn btn-red" style="margin-top:18px;width:100%" href="#randevu" data-branch="Taekwondo"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ön görüşme randevusu al</a>
         </article>
       </div>
+
+      <!-- Taekwondo bilgi paneli.
+           TODO (DEMO): "Derste neler çalışılır" ve "ilk derse gelirken" listeleri genel taekwondo bilgisinden yazıldı; kıyafet (dobok) ve kuşak sınavı cevapları kulüple teyit edilecek.
+           Deneme dersi (7–14 yaş, ücretsiz; 29 Mart 2026 gönderisi) ve Emirler şubesi (5–17 yaş; 11 Ekim 2026 gönderisi) kulübün Instagram duyurularından; hâlâ geçerli mi sorulacak.
+           Sorulacaklar: en küçük yaş, veliler dersi izleyebiliyor mu, kuşak sınavları ne sıklıkla yapılıyor. -->
+      <section class="bilgi" aria-labelledby="bilgi-tkd-title" data-reveal>
+        <header class="bilgi-head">
+          <h3 id="bilgi-tkd-title">Taekwondo hakkında velilerin en çok sordukları</h3>
+          <p>Çocuğunuzu yazdırmadan önce bilmek isteyeceğiniz şeyleri burada topladık.</p>
+        </header>
+
+        <div class="bilgi-grid">
+          <div>
+            <h4>Derste neler çalışılır</h4>
+            <ul class="canta">
+              <li>Isınma ve esneme</li>
+              <li>Temel duruşlar</li>
+              <li>Tekme ve blok teknikleri</li>
+              <li>Poomse (form)</li>
+              <li>Kontrollü eşli çalışma</li>
+            </ul>
+
+            <h4>İlk derse gelirken</h4>
+            <ul class="canta">
+              <li>Rahat spor kıyafeti</li>
+              <li>Su şişesi</li>
+              <li>Küçük havlu</li>
+            </ul>
+          </div>
+
+          <div class="sss">
+            <h4>Sık sorulanlar</h4>
+            <details>
+              <summary>Çocuğum daha önce hiç spor yapmadı, başlayabilir mi?</summary>
+              <p>Evet. Yeni başlayanlar temel duruş ve hareketlerle başlıyor, gruplar yaşa ve kuşağa göre ayrılıyor.</p>
+            </details>
+            <details>
+              <summary>Taekwondo kıyafeti almam gerekiyor mu?</summary>
+              <p>İlk derslere rahat bir spor kıyafetiyle gelmek yeterli. Taekwondo kıyafeti (dobok) için antrenörünüz sizi yönlendirir.</p>
+            </details>
+            <details>
+              <summary>Kuşak sınavları nasıl oluyor?</summary>
+              <p>Taekwondoda ilerleme kuşaklarla ölçülür. Çocuğunuz bir sonraki kuşağa hazır olduğunda antrenörü size haber verir.</p>
+            </details>
+            <details>
+              <summary>Deneme dersi var mı?</summary>
+              <p>Evet. 7–14 yaş arası çocuklar için ücretsiz taekwondo deneme dersi yapıyoruz. Gün ve saat için bize yazmanız yeterli.</p>
+            </details>
+            <details>
+              <summary>Hangi şubelerde ders var?</summary>
+              <p>Sincan salonumuzda ve Etimesgut Emirler şubemizde. Emirler'de 5–17 yaş arası çocuklar için taekwondo ve kickboks dersleri veriyoruz.</p>
+            </details>
+            <details>
+              <summary>Salon nerede?</summary>
+              <p>Malazgirt Mah. Buhara Cd. No:71/B, Sincan/Ankara. <a href="https://www.google.com/maps/search/?api=1&amp;query=Malazgirt%20Mah.%20Buhara%20Cd.%20No%3A71/B%2C%2006930%20Sincan/Ankara" target="_blank" rel="noopener">Yol tarifi al ↗</a></p>
+            </details>
+            <details>
+              <summary>Ücret ne kadar?</summary>
+              <p>Güncel ücret bilgisini ön görüşmede ya da WhatsApp'tan yazarak öğrenebilirsiniz.</p>
+            </details>
+            <details>
+              <summary>Nasıl kayıt olurum?</summary>
+              <p>Önce bir ön görüşme randevusu alıyorsunuz. Salonu görüyor, antrenörle tanışıyor, çocuğunuza uygun grubu birlikte belirliyorsunuz. <a href="#randevu" data-branch="Taekwondo">Ön görüşme randevusu al</a></p>
+            </details>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -721,30 +929,90 @@ html.js [data-reveal].in{opacity:1;transform:none}
           <dt>Lokasyon</dt><dd>Sincan salonu · Etimesgut Emirler</dd>
           <dt>Gün / saat</dt><dd>Pzt · Çrş · Cuma 19:00</dd>
         </dl>
-        <a class="btn btn-wa" style="margin-top:18px;width:100%" href="#randevu" data-branch="Kickboks"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ön görüşme randevusu al</a>
       </article>
+
+      <!-- Kickboks bilgi paneli.
+           TODO (DEMO): "Derste neler çalışılır" listesi ve ekipman / eşli çalışma cevapları genel kickboks bilgisinden yazıldı; kulüple teyit edilecek.
+           Sorulacaklar: hangi ekipman kulüpte var, kadınlara özel grup var mı, yetişkin grubunun günleri. -->
+      <section class="bilgi" aria-labelledby="bilgi-kb-title" data-reveal>
+        <header class="bilgi-head">
+          <h3 id="bilgi-kb-title">Kickboksa başlamadan önce</h3>
+          <p>İlk kez gelecekler için en çok sorulanlar.</p>
+        </header>
+
+        <div class="bilgi-grid">
+          <div>
+            <h4>Derste neler çalışılır</h4>
+            <ul class="canta">
+              <li>Isınma ve kondisyon</li>
+              <li>Temel duruş ve adımlar</li>
+              <li>Yumruk ve tekme tekniği</li>
+              <li>Kum torbası çalışması</li>
+              <li>Kontrollü eşli çalışma</li>
+            </ul>
+
+            <h4>İlk derse gelirken</h4>
+            <ul class="canta">
+              <li>Rahat spor kıyafeti</li>
+              <li>Su şişesi</li>
+              <li>Küçük havlu</li>
+            </ul>
+          </div>
+
+          <div class="sss">
+            <h4>Sık sorulanlar</h4>
+            <details>
+              <summary>Daha önce hiç dövüş sporu yapmadım, başlayabilir miyim?</summary>
+              <p>Evet. Yeni başlayanlarla temel duruş, adım ve tekniklerden başlıyoruz.</p>
+            </details>
+            <details>
+              <summary>Kondisyonum iyi değil, zorlanır mıyım?</summary>
+              <p>Kondisyon derslerle birlikte gelişir. Herkes kendi temposunda başlar, zamanla yük artar.</p>
+            </details>
+            <details>
+              <summary>Eldiven gibi ekipman almam gerekiyor mu?</summary>
+              <p>İlk derse rahat bir spor kıyafetiyle gelmek yeterli. Eldiven, bandaj gibi ekipmanlar için antrenörünüz sizi yönlendirir.</p>
+            </details>
+            <details>
+              <summary>Hangi şubelerde ders var?</summary>
+              <p>Sincan salonumuzda ve Etimesgut Emirler şubemizde. Emirler'de 5–17 yaş arası çocuklar için kickboks ve taekwondo dersleri veriyoruz.</p>
+            </details>
+            <details>
+              <summary>Derslerde maç yapmak zorunda mıyım?</summary>
+              <p>Hayır. Eşli çalışmalar kontrollü yapılır ve seviyenize göre ilerler.</p>
+            </details>
+            <details>
+              <summary>Ücret ne kadar?</summary>
+              <p>Güncel ücret bilgisini ön görüşmede ya da WhatsApp'tan yazarak öğrenebilirsiniz.</p>
+            </details>
+            <details>
+              <summary>Nasıl kayıt olurum?</summary>
+              <p>Önce bir ön görüşme randevusu alıyorsunuz. Salonu görüyor, antrenörle tanışıyor, size uygun grubu birlikte belirliyorsunuz. <a href="#randevu" data-branch="Kickboks">Ön görüşme randevusu al</a></p>
+            </details>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
   <!-- ===================== 7. FİNAL / İLETİŞİM ===================== -->
   <section id="iletisim" class="sec final" aria-labelledby="final-title">
     <!-- ============ GOOGLE YORUMLARI (sonsuz kayan bant) ============ -->
-    <!-- TODO (DEMO): Yorumlar örnektir. Panel kurulunca /api/yorumlar'dan (Google Places) gerçek yorumlar çekilecek; render fonksiyonu aynı kalır. -->
+    <!-- Puan ve yorum sayısı 3 Aralık 2026'da Google'da görülen değerdir (4,7 · 110). Yorum metinleri betikteki listeye elle eklenir; liste boşken bant gizlenir. -->
     <div class="reviews" id="yorumlar" data-reveal>
       <div class="rv-head">
         <div>
           <p class="kicker" style="color:var(--sea-hi)">Google yorumları</p>
           <h2 class="rv-title">Öğrencilerimiz ve velilerimiz ne diyor?</h2>
         </div>
-        <a class="g-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Bayl%C4%B1k%20Akademi%20Spor%20Kul%C3%BCb%C3%BC%20Sincan%20Ankara" target="_blank" rel="noopener" aria-label="Google'da 5 üzerinden 4,7 puan, 107 yorum (yeni sekmede açılır)">
+        <a class="g-pill" href="https://www.google.com/maps/search/?api=1&amp;query=Bayl%C4%B1k%20Akademi%20Spor%20Kul%C3%BCb%C3%BC%20Sincan%20Ankara" target="_blank" rel="noopener" aria-label="Google'da 5 üzerinden 4,7 puan, 110 yorum (yeni sekmede açılır)">
           <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4.1H24v7.5h12.1c-.3 2-1.6 4.9-4.6 6.9l7.1 5.5c4.2-3.9 6.5-9.5 6.5-15.8z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.6-5.4l-7.1-5.5c-1.9 1.3-4.4 2.2-7.5 2.2-5.8 0-10.6-3.8-12.4-9l-7.3 5.6C7.9 41.2 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.3c-.5-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3l-7.3-5.6C2.8 17.1 2 20.5 2 24s.8 6.9 2.3 9.9z"/><path fill="#EA4335" d="M24 10.7c4.1 0 6.9 1.8 8.5 3.3l6.3-6.1C35 4.3 29.9 2 24 2 15.4 2 7.9 6.8 4.3 14.1l7.3 5.6c1.8-5.2 6.6-9 12.4-9z"/></svg>
-          <b>4,7</b><span><span class="stars" aria-hidden="true">★★★★★</span><small>Google'da 107 yorum</small></span>
+          <b>4,7</b><span><span class="stars" aria-hidden="true">★★★★★</span><small>Google'da 110 yorum</small></span>
         </a>
       </div>
       <div class="marquee" id="marquee" aria-label="Google yorumlarından seçmeler">
         <div class="track" id="track"></div>
       </div>
-      <p class="rv-note">Örnek yorumlar gösteriliyor · yayında Google'dan otomatik güncellenecek</p>
     </div>
 
 
@@ -800,44 +1068,8 @@ html.js [data-reveal].in{opacity:1;transform:none}
         </a>
       </div>
 
-      <h3 class="block-title" id="randevu">Ön görüşme randevusu</h3>
-      <!-- Şimdilik talep WhatsApp mesajı olarak gider. TODO (panel): /api/randevu'ya da kaydedilecek, panelden onaylanacak. -->
-      <form class="quick" id="quick" action="https://wa.me/905428980601" target="_blank" novalidate>
-        <p>Gün ve saat seçin, tanışmak için randevu talebiniz hazır olsun. Gönder'e bastığınızda WhatsApp açılır, hocamız onaylayıp size dönüş yapar.</p>
-        <fieldset>
-          <legend>Branş</legend>
-          <div class="chips">
-            <label><input type="radio" name="b" value="Yüzme" checked><span>Yüzme</span></label>
-            <label><input type="radio" name="b" value="Taekwondo"><span>Taekwondo</span></label>
-            <label><input type="radio" name="b" value="Kickboks"><span>Kickboks</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Kimin için?</legend>
-          <div class="chips">
-            <label><input type="radio" name="k" value="Çocuğum" checked><span>Çocuğum</span></label>
-            <label><input type="radio" name="k" value="Kendim"><span>Kendim</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Gün</legend>
-          <div class="chips days" id="days" role="radiogroup" aria-label="Randevu günü"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Saat aralığı</legend>
-          <div class="chips">
-            <label><input type="radio" name="s" value="09:00–12:00"><span>09–12</span></label>
-            <label><input type="radio" name="s" value="12:00–16:00"><span>12–16</span></label>
-            <label><input type="radio" name="s" value="16:00–20:00" checked><span>16–20</span></label>
-          </div>
-        </fieldset>
-        <p class="place" id="place"></p>
-        <div class="inputs">
-          <label><span class="sr">Ad soyad</span><input type="text" name="ad" placeholder="Ad soyad" autocomplete="name"></label>
-          <label><span class="sr">Yaş (isteğe bağlı)</span><input type="number" name="yas" placeholder="Yaş" min="3" max="99" inputmode="numeric"></label>
-        </div>
-        <button class="btn btn-wa btn-xl" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Randevu talebini gönder</button>
-      </form>
+      <!-- Ön görüşme randevusu artık sohbet penceresinden alınır (sağ alttaki WhatsApp düğmesi ve tüm "randevu al" bağlantıları onu açar). -->
+      <span id="randevu"></span>
 
       <h3 class="block-title">Eğitmenler</h3>
       <div class="grid2">
@@ -904,15 +1136,15 @@ html.js [data-reveal].in{opacity:1;transform:none}
     </div>
 
     <footer class="footer">
-      <svg width="64" height="64" aria-hidden="true"><use href="#i-logo"/></svg>
+      <img src="img/logo-kulup.jpg" alt="Baylık Akademi Spor Kulübü logosu" width="64" height="64" style="border-radius:50%">
       <p>© 2026 Baylık Akademi Spor Kulübü · Sincan &amp; Eryaman, Ankara</p>
       <button type="button" class="kaynak-ac" onclick="document.getElementById('kaynaklar').showModal()">Kaynaklar</button>
     </footer>
-    <!-- 3D model lisansı (CC BY 4.0) yazara atıf ister: atıf bu pencerede -->
+    <!-- 3D modellerin kaynakları bu pencerede (yüzücü CC0: atıf zorunlu değil, yine de yazıldı) -->
     <dialog class="kaynak" id="kaynaklar">
       <h2>Kaynaklar</h2>
       <ul>
-        <li>3D yüzücü: <a href="https://sketchfab.com/3d-models/james-realistic-male-character-3d-model-394c101990a54fa0adfc71d3d967fa2e" target="_blank" rel="noopener">“James realistic male character”</a> · StormierTunic16 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+        <li>3D yüzücü ve yüzme animasyonu: <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a> · Universal Base Characters ve Universal Animation Library · CC0</li>
         <li>3D dövüşçü ve animasyonlar: Mixamo (Adobe)</li>
         <li>Blog fotoğrafları: Unsplash</li>
         <li>Yazı tipleri: Big Shoulders Display, Plus Jakarta Sans, Source Serif 4 (SIL OFL)</li>
@@ -923,10 +1155,23 @@ html.js [data-reveal].in{opacity:1;transform:none}
 </main>
 
 <nav class="fabs" id="fab" aria-label="Hızlı iletişim">
-  <a class="fab fab-wa" href="https://wa.me/905428980601?text=Merhaba%2C%20Bayl%C4%B1k%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın (yeni sekmede açılır)"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
   <a class="fab fab-ig" href="https://www.instagram.com/baylikakademisporkulubu/" target="_blank" rel="noopener" aria-label="Instagram sayfamız (yeni sekmede açılır)"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-  <a class="fab fab-cal" href="#randevu" aria-label="Ön görüşme randevusu al"><svg aria-hidden="true"><use href="#i-cal"/></svg></a>
+  <!-- WhatsApp düğmesi sohbet penceresini açar (JS yoksa doğrudan WhatsApp'a gider). Kırmızı "1" rozeti ilk açılışta kaybolur. -->
+  <a class="fab fab-wa" id="sohbet-ac" href="https://wa.me/905428980601?text=Merhaba%2C%20Bayl%C4%B1k%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Randevu asistanını aç, 1 yeni mesaj" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="rozet" aria-hidden="true">1</span></a>
 </nav>
+
+<!-- Sohbet tarzı randevu penceresi: sorular sırayla sorulur, sonunda hazır mesajla WhatsApp açılır.
+     Yazılanlar hiçbir yere kaydedilmez; yalnızca WhatsApp mesajına eklenir. JS yoksa WhatsApp düğmesi doğrudan WhatsApp'a gider. -->
+<section class="sohbet" id="sohbet" role="dialog" aria-label="Randevu asistanı" hidden>
+  <header class="sohbet-bas">
+    <img class="logo" src="img/logo-kulup.jpg" alt="" width="38" height="38">
+    <div><b>Randevu asistanı</b><small>Baylık Akademi · Ön görüşme</small></div>
+    <a class="dogrudan" href="https://wa.me/905428980601?text=Merhaba%2C%20Bayl%C4%B1k%20Akademi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="Soruları geçip doğrudan WhatsApp'tan yazın (yeni sekmede açılır)">Doğrudan yaz ↗</a>
+    <button type="button" id="sohbet-kapat" aria-label="Pencereyi kapat">×</button>
+  </header>
+  <div class="sohbet-log" id="sohbet-log" aria-live="polite"></div>
+  <form class="sohbet-giris" id="sohbet-giris" novalidate></form>
+</section>
 
 <script type="importmap">
 { "imports": {
@@ -1009,71 +1254,150 @@ document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
   });
 })();
 
-// Ön görüşme randevusu → önceden doldurulmuş WhatsApp mesajı
-(function randevu() {
-  const f = document.getElementById('quick');
-  const daysEl = document.getElementById('days'), placeEl = document.getElementById('place');
-  const PLACE = { 'Yüzme': 'Eryaman havuzu (metro yanı)', 'Taekwondo': 'Sincan salonu', 'Kickboks': 'Sincan salonu' };
-  const dayName = new Intl.DateTimeFormat('tr-TR', { weekday: 'short' });
-  const full = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const today = new Date(); today.setHours(12, 0, 0, 0);
-  let firstOpen = null;
-  for (let i = 1; i <= 10; i++) {
-    const d = new Date(today); d.setDate(today.getDate() + i);
-    const lab = document.createElement('label');
-    lab.innerHTML = `<input type="radio" name="g" value="${full.format(d)}" data-sun="${d.getDay() === 0}"><span><small>${dayName.format(d)}</small>${d.getDate()}</span>`;
-    daysEl.appendChild(lab);
-  }
-  function syncDays() {
-    const branch = new FormData(f).get('b');
-    daysEl.querySelectorAll('input').forEach(inp => {
-      inp.disabled = branch !== 'Yüzme' && inp.dataset.sun === 'true';   // Sincan salonu pazar kapalı
-      if (inp.disabled && inp.checked) inp.checked = false;
-    });
-    if (!daysEl.querySelector('input:checked')) (firstOpen = daysEl.querySelector('input:not(:disabled)')) && (firstOpen.checked = true);
-    placeEl.textContent = '📍 Görüşme yeri: ' + PLACE[branch];
-  }
-  const msg = () => {
-    const d = new FormData(f), ad = (d.get('ad') || '').trim(), yas = (d.get('yas') || '').trim();
-    return [
-      'Merhaba, ön görüşme için randevu talep ediyorum.',
-      `Branş: ${d.get('b')}`,
-      `Kimin için: ${d.get('k')}${yas ? ` (${yas} yaş)` : ''}`,
-      `Yer: ${PLACE[d.get('b')]}`,
-      `Gün: ${d.get('g') || '-'}`,
-      `Saat: ${d.get('s')} arası`,
-      ad ? `Ad soyad: ${ad}` : ''
-    ].filter(Boolean).join('\n');
-  };
-  const render = () => { syncDays(); };
-  f.addEventListener('change', render);
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    window.open(`${WA}?text=${encodeURIComponent(msg())}`, '_blank', 'noopener');
-  });
-  // Sayfadaki "randevu al" bağlantıları ilgili branşı seçsin
-  document.querySelectorAll('a[href="#randevu"][data-branch]').forEach(a => a.addEventListener('click', () => {
-    const r = f.querySelector(`input[name=b][value="${a.dataset.branch}"]`); if (r) { r.checked = true; render(); }
-  }));
-  render();
-})();
-
 const G_SVG = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4.1H24v7.5h12.1c-.3 2-1.6 4.9-4.6 6.9l7.1 5.5c4.2-3.9 6.5-9.5 6.5-15.8z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.6-5.4l-7.1-5.5c-1.9 1.3-4.4 2.2-7.5 2.2-5.8 0-10.6-3.8-12.4-9l-7.3 5.6C7.9 41.2 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.3c-.5-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3l-7.3-5.6C2.8 17.1 2 20.5 2 24s.8 6.9 2.3 9.9z"/><path fill="#EA4335" d="M24 10.7c4.1 0 6.9 1.8 8.5 3.3l6.3-6.1C35 4.3 29.9 2 24 2 15.4 2 7.9 6.8 4.3 14.1l7.3 5.6c1.8-5.2 6.6-9 12.4-9z"/></svg>';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Google yorumları: ÖRNEK veri. TODO (panel): fetch('/api/yorumlar') ile değiştirilecek, aynı alanlar (ad, puan, metin, zaman).
+// Sohbet tarzı randevu: sorular sırayla sorulur, sonunda önceden doldurulmuş WhatsApp mesajı açılır.
+(function sohbet() {
+  const kutu = document.getElementById('sohbet'), log = document.getElementById('sohbet-log'), giris = document.getElementById('sohbet-giris');
+  const ac = document.getElementById('sohbet-ac'), kapatBtn = document.getElementById('sohbet-kapat');
+  const YER = { 'Yüzme': 'Eryaman havuzu (metro yanı)', 'Taekwondo': 'Sincan salonu', 'Kickboks': 'Sincan salonu' };
+  const SEVIYE = {
+    yuzmeBen: ['Sıfırdan başlıyorum', 'Suya alışkınım ama yüzemiyorum', 'Yüzüyorum, tekniğimi geliştirmek istiyorum', 'Sudan korkuyorum'],
+    yuzmeCocuk: ['Sıfırdan başlayacak', 'Suya alışkın ama yüzemiyor', 'Yüzüyor, tekniği gelişsin', 'Sudan korkuyor'],
+    digerBen: ['Hiç yapmadım', 'Biraz yaptım', 'Düzenli yaptım'],
+    digerCocuk: ['Hiç yapmadı', 'Biraz yaptı', 'Düzenli yaptı'],
+  };
+  const bekle = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550;
+  let c = {}, tur = 0, basladi = false;
+
+  const asagi = () => { log.scrollTop = log.scrollHeight; };
+  function balon(kim, metin) {
+    const d = document.createElement('div');
+    d.className = 'balon ' + kim; d.textContent = metin;
+    log.appendChild(d); asagi();
+  }
+  // Asistanın mesajı: önce "yazıyor" noktaları, sonra metin, sonra cevap alanı
+  function bot(metin, sonra) {
+    const benimTur = tur;
+    giris.replaceChildren(); giris.onsubmit = e => e.preventDefault();
+    const y = document.createElement('div');
+    y.className = 'balon bot yaziyor'; y.setAttribute('aria-hidden', 'true'); y.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(y); asagi();
+    setTimeout(() => {
+      y.remove();
+      if (benimTur !== tur) return;           // bu arada baştan başlatıldıysa bırak
+      balon('bot', metin); sonra && sonra();
+      asagi();                                // cevap alanı büyüdüyse son mesaj yine görünsün
+    }, bekle);
+  }
+  function dugme(metin, sinif, tikla) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = metin; if (sinif) b.className = sinif;
+    b.addEventListener('click', tikla); giris.appendChild(b); return b;
+  }
+  function secenek(liste, sec) {
+    giris.replaceChildren();
+    liste.forEach(t => dugme(t, '', () => { balon('ben', t); sec(t); }));   // (seçenekler kendiliğinden odaklanmaz: sarı çerçeve çıkmasın)
+  }
+  function yazi(o) {
+    giris.replaceChildren();
+    const inp = document.createElement('input');
+    inp.type = o.tip || 'text'; inp.placeholder = o.yer; inp.setAttribute('aria-label', o.yer);
+    if (o.tip === 'number') { inp.min = 3; inp.max = 99; inp.inputMode = 'numeric'; } else { inp.autocomplete = 'name'; inp.maxLength = 60; }
+    giris.appendChild(inp);
+    const gonder = dugme('Gönder', 'ana', () => giris.requestSubmit());
+    gonder.type = 'button';
+    if (o.atla) dugme('Geç', '', () => { balon('ben', 'Geç'); o.sec(''); });
+    giris.onsubmit = e => {
+      e.preventDefault();
+      const v = inp.value.trim();
+      if (!v || (o.tip === 'number' && !(+v >= 3 && +v <= 99))) { inp.focus(); return; }
+      balon('ben', v); o.sec(v);
+    };
+    inp.focus({ preventScroll: true });
+  }
+
+  const ilkAd = () => c.ad.split(/\s+/)[0];
+  const cocuk = () => c.kim === 'Çocuğum';
+
+  function adimAd() {
+    bot('Merhaba 👋 Ön görüşme randevunuzu birkaç kısa soruyla hazırlayalım.\nÖnce adınızı ve soyadınızı yazar mısınız?',
+      () => yazi({ yer: 'Ad soyad', sec: v => { c.ad = v; adimBrans(); } }));
+  }
+  function adimBrans() {
+    if (c.brans) { bot(`Memnun oldum ${ilkAd()}. ${c.brans} için yazdığınızı görüyorum.`, adimKim); return; }
+    bot(`Memnun oldum ${ilkAd()}. Hangi branşla ilgileniyorsunuz?`,
+      () => secenek(['Yüzme', 'Taekwondo', 'Kickboks'], v => { c.brans = v; adimKim(); }));
+  }
+  function adimKim() {
+    bot('Dersi kimin için düşünüyorsunuz?', () => secenek(['Kendim', 'Çocuğum'], v => { c.kim = v; adimYas(); }));
+  }
+  function adimYas() {
+    bot(cocuk() ? 'Çocuğunuz kaç yaşında?' : 'Yaşınızı öğrenebilir miyim? İsterseniz geçebilirsiniz.',
+      () => yazi({ yer: 'Yaş', tip: 'number', atla: true, sec: v => { c.yas = v; adimSeviye(); } }));
+  }
+  function adimSeviye() {
+    const yuzme = c.brans === 'Yüzme';
+    const soru = yuzme ? (cocuk() ? 'Çocuğunuz şu an suyla ne kadar tanışık?' : 'Şu an yüzme seviyeniz nasıl?')
+                       : (cocuk() ? `Çocuğunuz daha önce ${c.brans.toLowerCase()} yaptı mı?` : `Daha önce ${c.brans.toLowerCase()} yaptınız mı?`);
+    const liste = SEVIYE[(yuzme ? 'yuzme' : 'diger') + (cocuk() ? 'Cocuk' : 'Ben')];
+    bot(soru, () => secenek(liste, v => { c.seviye = v; adimGun(); }));
+  }
+  function adimGun() {
+    bot('Hangi günler size daha uygun?', () => secenek(['Hafta içi', 'Hafta sonu', 'Fark etmez'], v => { c.gun = v; adimSaat(); }));
+  }
+  function adimSaat() {
+    bot('Günün hangi saatleri uyar?', () => secenek(['09:00–12:00', '12:00–16:00', '16:00–20:00', 'Fark etmez'], v => { c.saat = v; adimOzet(); }));
+  }
+  function mesaj() {
+    return [
+      'Merhaba, ön görüşme için randevu talep ediyorum.',
+      `Ad soyad: ${c.ad}`,
+      `Branş: ${c.brans}`,
+      `Kimin için: ${c.kim}${c.yas ? ` (${c.yas} yaş)` : ''}`,
+      `Seviye: ${c.seviye}`,
+      `Yer: ${YER[c.brans]}`,
+      `Gün tercihi: ${c.gun}`,
+      `Saat tercihi: ${c.saat}`,
+    ].join('\n');
+  }
+  function adimOzet() {
+    bot(`Teşekkürler ${ilkAd()}, talebiniz hazır:\n\n${mesaj().split('\n').slice(1).join('\n')}\n\nAşağıdaki düğmeye bastığınızda WhatsApp açılır ve bu bilgiler mesaj olarak hazır gelir. Göndermeniz yeterli, hocamız size dönüş yapar.`, () => {
+      giris.replaceChildren();
+      const g = dugme("WhatsApp'tan gönder", 'ana tam', () => window.open(`${WA}?text=${encodeURIComponent(mesaj())}`, '_blank', 'noopener'));
+      g.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true"><use href="#i-wa"/></svg>');
+      dugme('Baştan başla', 'tam', () => basla());
+    });
+  }
+
+  function basla(brans) {
+    tur++; c = brans ? { brans } : {};
+    log.replaceChildren(); basladi = true; adimAd();
+  }
+  function goster(brans) {
+    kutu.hidden = false; fab.classList.add('gizle');
+    const rozet = ac.querySelector('.rozet'); if (rozet) { rozet.remove(); ac.setAttribute('aria-label', 'Randevu asistanını aç'); }
+    if (!basladi || (brans && c.brans !== brans)) basla(brans);
+    else { const ilk = giris.querySelector('input'); ilk && ilk.focus({ preventScroll: true }); }
+  }
+  function kapat() { kutu.hidden = true; fab.classList.remove('gizle'); ac.focus({ preventScroll: true }); }
+
+  ac.addEventListener('click', e => { e.preventDefault(); goster(); });
+  // Sayfadaki bütün "ön görüşme randevusu" bağlantıları da sohbeti açar; branş belliyse o branşla başlar
+  document.querySelectorAll('a[href="#randevu"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goster(a.dataset.branch); }));
+  kapatBtn.addEventListener('click', kapat);
+  kutu.addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
+})();
+
+// Google yorumları: buraya yalnız kulübün Google sayfasındaki GERÇEK yorumlar yazılır (uydurma yorum konmaz).
+// Her satır: { ad: 'Ad S.', puan: 5, zaman: '2 ay önce', metin: 'Yorumun kendi metni' }
+// Liste boşken yorum bandı gizlenir; puan ve "Google'da yorumları oku" düğmesi görünür.
 const DEMO_REVIEWS = [
-  { ad: 'Elif K.', puan: 5, zaman: '2 hafta önce', metin: 'Oğlum suya girmeye bile korkuyordu. Gökhun Hoca o kadar sabırlı davrandı ki sekizinci derste havuzun bir ucundan öbür ucuna yüzdü.' },
-  { ad: 'Murat A.', puan: 5, zaman: '1 ay önce', metin: '38 yaşında yüzme öğrenebileceğimi düşünmüyordum. Birebir ders olması çok rahatlattı, nefes çalışmalarıyla başladık, şimdi tek başıma yüzüyorum.' },
-  { ad: 'Zeynep T.', puan: 5, zaman: '1 ay önce', metin: 'Kızım taekwondoya başladığından beri çok daha özgüvenli ve düzenli. Salon temiz, hocalar çocuklarla çok ilgili.' },
-  { ad: 'Hasan Y.', puan: 5, zaman: '2 ay önce', metin: 'Havuz metroya çok yakın, su sıcak. Ders saatlerini işime göre ayarlayabilmek benim için büyük artı oldu.' },
-  { ad: 'Ayşe D.', puan: 5, zaman: '2 ay önce', metin: 'Nefise Hoca ile çalıştım, su korkumu tamamen yendim. Kadın eğitmen olması da benim için önemliydi.' },
-  { ad: 'Emre S.', puan: 5, zaman: '3 ay önce', metin: 'Kickboks dersleri hem kondisyon hem stres için birebir. Antrenmanlar planlı, tekniğe önem veriliyor.' },
-  { ad: 'Selin B.', puan: 5, zaman: '3 ay önce', metin: 'İki çocuğum da burada, biri yüzme biri taekwondo. İletişim çok kolay, WhatsApp’tan her soruya hızlı dönüş yapıyorlar.' },
-  { ad: 'Burak Ç.', puan: 4, zaman: '4 ay önce', metin: 'Serbest stil tekniğimi düzeltmek için gittim, kısa sürede farkı hissettim. Detaylı ve anlaşılır anlatım.' }
 ];
 (function reviews(list) {
   const track = document.getElementById('track');
+  if (!list.length) { document.getElementById('marquee').hidden = true; return; }
   const colors = ['#1a73e8', '#188038', '#e37400', '#a142f4', '#d93025', '#12858a', '#c5221f', '#5f6368'];
   const card = (r, i, dup) => `<article class="rv"${dup ? ' aria-hidden="true"' : ''}>
       <span class="stars" aria-label="5 üzerinden ${r.puan} yıldız">${'★'.repeat(r.puan)}${'☆'.repeat(5 - r.puan)}</span>
@@ -1477,13 +1801,10 @@ function start(THREE) {
       g.fillStyle = '#0d0f13'; g.font = '900 64px "Big Shoulders Display", Arial Black, sans-serif'; g.textBaseline = 'middle';
       g.fillText('BAYLIK', 250, 140); g.fillText('AKADEMİ', 250, 210);
       g.fillStyle = '#ffffff'; g.font = '800 30px "Plus Jakarta Sans", Arial, sans-serif'; g.fillText('SPOR KULÜBÜ', 250, 366);
-      const svg = document.getElementById('logo-src');
-      if (svg) {
-        const k = svg.cloneNode(true); k.setAttribute('width', 200); k.setAttribute('height', 200); k.removeAttribute('style');
-        const img = new Image();
-        img.onload = () => { g.drawImage(img, 30, 70, 200, 200); bitti(); };
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(k.outerHTML);
-      }
+      // Rozet: kulübün kendi logosu, daire içine kırpılmış
+      const img = new Image();
+      img.onload = () => { g.save(); g.beginPath(); g.arc(130, 170, 100, 0, TAU); g.clip(); g.drawImage(img, 30, 70, 200, 200); g.restore(); bitti(); };
+      img.src = 'img/logo-kulup.jpg';
     });
     const dalga = (map) => new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
@@ -1709,18 +2030,17 @@ function start(THREE) {
     const o = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); parent.add(o); return o;
   };
 
-  // Kulüp logosu (bone ve dobok üzerinde): sayfadaki rozet SVG'sinden doku
+  // Kulüp logosu (bone ve dobok üzerinde): kulübün kendi logosu, daire içine kırpılmış doku
   const logoTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const svg = document.getElementById('logo-src');
-    if (svg) {
-      const img = new Image();
-      img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true; };
-      const k = svg.cloneNode(true);
-      k.setAttribute('width', 256); k.setAttribute('height', 256); k.removeAttribute('style');
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(k.outerHTML);
-    }
+    const img = new Image();
+    img.onload = () => {
+      const x = c.getContext('2d');
+      x.beginPath(); x.arc(128, 128, 128, 0, Math.PI * 2); x.clip();
+      x.drawImage(img, 0, 0, 256, 256); tex.needsUpdate = true;
+    };
+    img.src = 'img/logo-kulup.jpg';
     return tex;
   })();
   const logoMat = new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 });
@@ -1881,13 +2201,16 @@ function start(THREE) {
   }
 
   // ------------------------------------------------------------
-  // GERÇEKÇİ SPORCULAR (Mixamo iskeleti):
-  //   yuzucu.glb  → havuz (James, CC-BY: StormierTunic16 / Sketchfab)
-  //   dovuscu.glb → taekwondo ve kickboks (Bryce, Mixamo)
+  // SPORCU MODELLERİ:
+  //   yuzucu-q/   → havuz (Quaternius Universal Base Characters + Universal Animation Library, CC0)
+  //                 kadin.gltf / erkek.gltf = karakter, hareket.glb = idle + swim klipleri, *-ten.png / goz.png = dokular
+  //   dovuscu.glb → taekwondo ve kickboks (Bryce, Mixamo iskeleti)
   // 3D sahne, gerçek modeller yüklenene kadar görünmez (arkada CSS havuz görünür); böylece açılışta
   // önce çizilmiş figür, sonra gerçek model gelmez. Modeller hiç yüklenemezse çizilmiş figür yedek olarak açılır.
   // ------------------------------------------------------------
   const modeller = {};
+  const IKI_YUZUCU = true;      // false yapılırsa havuzda yalnız erkek yüzücü olur
+  const KULVAR = 2.5;           // yan kulvarın uzaklığı (kameradan uzak taraftaki kulvar)
   let athlete = null, sahneHazir = false;
   const yedekFigur = () => {
     if (sahneHazir) return;
@@ -1897,27 +2220,47 @@ function start(THREE) {
   hips.children.forEach(c => { c.visible = false; });
   import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => {
     const loader = new GLTFLoader();
-    let kalan = 2;
-    const bitti = () => { if (--kalan === 0 && modeller.yuzucu && modeller.dovuscu && !sahneHazir) { athleteKur(); sahneHazir = true; } };
+    let kalan = IKI_YUZUCU ? 4 : 3;
+    const bitti = () => {
+      if (--kalan !== 0 || sahneHazir) return;
+      if (!(modeller.erkek && modeller.hareket && modeller.dovuscu)) return;
+      // Karakterler ile hareket dosyası aynı kemik adlarını kullanır: klipler doğrudan karaktere bağlanır
+      // Öndeki yüzücü erkek (sonraki sahnelerde dövüşçüye o dönüşür), yan kulvardaki kadın
+      modeller.yuzucu = { scene: modeller.erkek.scene, animations: modeller.hareket.animations };
+      if (modeller.kadin) modeller.yuzucu2 = { scene: modeller.kadin.scene, animations: modeller.hareket.animations };
+      athleteKur(); sahneHazir = true;
+    };
     const hata = (ad) => () => { console.warn(ad + ' yüklenemedi'); yedekFigur(); };
-    loader.load('models/yuzucu.glb', g => { modeller.yuzucu = g; bitti(); }, undefined, hata('Yüzücü modeli'));
+    loader.load('models/yuzucu-q/erkek.gltf', g => { modeller.erkek = g; bitti(); }, undefined, hata('Yüzücü modeli'));
+    if (IKI_YUZUCU) loader.load('models/yuzucu-q/kadin.gltf', g => { modeller.kadin = g; bitti(); }, undefined, () => { console.warn('İkinci yüzücü yüklenemedi'); bitti(); });
+    loader.load('models/yuzucu-q/hareket.glb', g => { modeller.hareket = g; bitti(); }, undefined, hata('Yüzücü hareketleri'));
     loader.load('models/dovuscu.glb', g => { modeller.dovuscu = g; bitti(); }, undefined, hata('Dövüşçü modeli'));
   }).catch(e => { console.warn(e); yedekFigur(); });
   // Çok yavaş bağlantıda sonsuza dek beklenmesin
   setTimeout(yedekFigur, 25000);
 
-  /** Mixamo modelini sporcu pivotuna (kalça) oturtur; kemik yardımcıları ve karıştırıcı döndürür */
-  function hazirla(gltf) {
+  // Kemik adları: dövüşçü Mixamo iskeletinde, yüzücü Quaternius (UE tarzı) iskeletinde
+  const MIXAMO = { kalca: 'mixamorig:Hips', ayaklar: ['mixamorig:LeftFoot', 'mixamorig:RightFoot', 'mixamorig:LeftToeBase', 'mixamorig:RightToeBase'] };
+  const QUAT = { kalca: 'pelvis', ayaklar: ['foot_l', 'foot_r', 'ball_l', 'ball_r'], bas: 'Head', el: 'hand_r', boy: 1.6 / 1.78 };
+
+  /** Modeli sporcu pivotuna (kalça) oturtur; kemik yardımcıları ve karıştırıcı döndürür.
+   *  isk.boy verilirse boy, kafa kemiği yüksekliğinden ayarlanır (kutu ölçümü bu modelde güvenilir değil). */
+  function hazirla(gltf, isk = MIXAMO) {
     // (boy ölçümü bağlanma pozunda yapılır)
     const root = gltf.scene;
     const kemik = ad => root.getObjectByName(ad) || root.getObjectByName(ad.replace(':', ''));
     root.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
     // Boy 1,78 m olsun (Mixamo bazı modelleri santimetre/metre karışık dışa aktarıyor)
     root.updateMatrixWorld(true);
-    const kutu = new THREE.Box3().setFromObject(root), boy = kutu.max.y - kutu.min.y;
-    if (boy > 0) root.scale.multiplyScalar(1.78 / boy);
+    if (isk.boy) {
+      const bp = new THREE.Vector3(); kemik(isk.bas).getWorldPosition(bp);
+      if (bp.y > 0) root.scale.multiplyScalar(1.78 * isk.boy / bp.y);      // kafa kemiği, boyun yaklaşık %90'ında
+    } else {
+      const kutu = new THREE.Box3().setFromObject(root), boy = kutu.max.y - kutu.min.y;
+      if (boy > 0) root.scale.multiplyScalar(1.78 / boy);
+    }
     root.updateMatrixWorld(true);
-    const hipsB = kemik('mixamorig:Hips');
+    const hipsB = kemik(isk.kalca);
     const hp = new THREE.Vector3(); hipsB.getWorldPosition(hp);
     const holder = new THREE.Group(); holder.add(root); root.position.y = -hp.y;
     holder.visible = false;
@@ -1930,7 +2273,7 @@ function start(THREE) {
     const mixer = new THREE.AnimationMixer(root);
     const act = {};
     for (const clip of gltf.animations) { const a = mixer.clipAction(clip); a.play(); a.setEffectiveWeight(0); act[clip.name] = a; }
-    const ayaklar = ['LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase'].map(n => kemik('mixamorig:' + n)).filter(Boolean);
+    const ayaklar = isk.ayaklar.map(kemik).filter(Boolean);
     const p = new THREE.Vector3();
     // Ayakların en alt noktası verilen zemine otursun (gömülmesin, havada kalmasın)
     const zemineOtur = (zemin, w) => {
@@ -1941,16 +2284,80 @@ function start(THREE) {
       for (const b of ayaklar) { b.getWorldPosition(p); enAlt = Math.min(enAlt, p.y); }
       holder.position.y = (zemin + 0.04 - enAlt) * w;
     };
-    return { root, kemik, hipsB, holder, takili, mixer, act, zemineOtur };
+    // Kalça kemiği pivotta kalsın: klibin kalçayı köke göre kaydırması (w oranında) geri alınır
+    const kokY = root.position.y;
+    const kalcaKilitle = (w) => {
+      root.position.set(0, kokY, 0);
+      if (w < 0.01) return;
+      fig.updateMatrixWorld(true);
+      hipsB.getWorldPosition(p); holder.worldToLocal(p);
+      root.position.set(-p.x * w, kokY - p.y * w, -p.z * w);
+    };
+    return { root, kemik, hipsB, holder, takili, mixer, act, zemineOtur, kalcaKilitle };
   }
 
-  function athleteKur() {
-    // --- Yüzücü: bone ve gözlük, kafatasının gerçek ölçüsüne göre ---
-    // Kafa kemiğine bağlı köşeler kemiğin kendi uzayında ölçülür: tepe yönü, ön yönü, yarıçap.
-    const Y = hazirla(modeller.yuzucu);
-    Y.root.traverse(o => { if (o.isMesh && o.material) { o.material.roughness = 0.42; } });
+  /** Yüzücüyü kurar: dokular, mayo, bone ve gözlük, süzülme karesi. tur: 'kadin' | 'erkek' */
+  function yuzucuKur(gltf, tur) {
+    const Y = hazirla(gltf, QUAT);
+    // Dokular: ten dokusundaki gri iç giyim koyu lacivert mayoya boyanır; kaşlar koyu, gözler kendi dokusuyla
     {
-      const headB = Y.kemik('mixamorig:Head'), topB = Y.kemik('mixamorig:HeadTop_End');
+      const yukle = new THREE.TextureLoader();
+      const doku = t => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+      Y.root.traverse(o => {
+        if (!o.isMesh || !o.material) return;
+        const m = o.material; m.metalness = 0;
+        if (/Hair/.test(m.name)) { m.color.set('#2a1d16'); m.roughness = 0.8; }
+        else if (/Eyes/.test(m.name)) { m.roughness = 0.3; yukle.load('models/yuzucu-q/goz.png', t => { m.map = doku(t); m.needsUpdate = true; }); }
+        else {
+          m.roughness = 0.5;
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+            const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+            const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+            for (let i = 0; i < p.length; i += 4) {
+              const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+              if (mx > 90 && (mx - mn) / mx < 0.13) {                     // doygunluğu düşük, açık pikseller = gri şort
+                const k = 0.6 + 0.4 * mx / 255; p[i] = 14 * k + 6; p[i + 1] = 30 * k + 10; p[i + 2] = 62 * k + 18;
+              }
+            }
+            x.putImageData(d, 0, 0);
+            m.map = doku(new THREE.CanvasTexture(c)); m.needsUpdate = true;
+          };
+          img.src = 'models/yuzucu-q/' + tur + '-ten.png';
+        }
+      });
+    }
+    // Mayo: gövdenin bağlanma pozundaki konumuna göre lacivert boyanır (erkekte dize kadar, kadında tek parça)
+    {
+      let govde = null;
+      Y.root.traverse(o => { if (o.isSkinnedMesh && (!govde || o.geometry.attributes.position.count > govde.geometry.attributes.position.count)) govde = o; });
+      Y.root.updateMatrixWorld(true);
+      const yer = ad => govde.worldToLocal(Y.kemik(ad).getWorldPosition(new THREE.Vector3()));
+      const kalca = yer('pelvis'), boyun = yer('neck_01'), omuzL = yer('upperarm_l'), omuzR = yer('upperarm_r'), dirsek = yer('lowerarm_l'), uyluk = yer('thigh_l'), diz = yer('calf_l');
+      const yuk = boyun.clone().sub(kalca).normalize(), yan = omuzL.clone().sub(omuzR).normalize();
+      const Yk = v => v.dot(yuk), Xk = v => v.dot(yan), orta = (Xk(omuzL) + Xk(omuzR)) / 2;
+      const omuzGen = Math.abs(Xk(omuzL) - orta);
+      const sirt = yer('spine_03'), kadin = tur === 'kadin';
+      const bel = Yk(kalca) + (Yk(boyun) - Yk(kalca)) * 0.1;
+      const olcu = new THREE.Vector4(
+        lerp(Yk(uyluk), Yk(diz), kadin ? 0.3 : 0.72),                // paça: kadında kısa, erkekte dizin biraz üstü
+        kadin ? Yk(sirt) : bel,                                       // üst sınır: kadında göğüs hizası, erkekte bel
+        bel,
+        omuzGen * 1.05);                                              // belin üstünde gövde genişliği (kollar dışarıda kalsın)
+      govde.material.onBeforeCompile = sh => {
+        sh.uniforms.uYuk = { value: yuk }; sh.uniforms.uYan = { value: yan }; sh.uniforms.uOlcu = { value: olcu };
+        sh.uniforms.uOrta = { value: orta }; sh.uniforms.uKalca = { value: omuzGen * (kadin ? 1.7 : 1.25) };   // kadında kalça omuzdan geniş
+        sh.vertexShader = 'varying vec3 vBag;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vBag = position;');
+        sh.fragmentShader = 'varying vec3 vBag; uniform vec3 uYuk, uYan; uniform vec4 uOlcu; uniform float uOrta, uKalca;\n' +
+          sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+          float gy = dot(vBag, uYuk), gx = abs(dot(vBag, uYan) - uOrta);
+          if (gy > uOlcu.x && gy < uOlcu.y && gx < (gy < uOlcu.z ? uKalca : uOlcu.w)) diffuseColor.rgb = vec3(0.008, 0.018, 0.055);`);
+      };
+      govde.material.needsUpdate = true;
+    }
+    {
+      const headB = Y.kemik(QUAT.bas), topB = null;
       let govde = null;
       Y.root.traverse(o => { if (o.isSkinnedMesh && (!govde || o.geometry.attributes.position.count > govde.geometry.attributes.position.count)) govde = o; });
       Y.root.updateMatrixWorld(true);
@@ -1966,9 +2373,10 @@ function start(THREE) {
         }
       }
       // Eksenler (kemik uzayında): yukarı = kafa tepesi kemiğine doğru, ön = dünyanın +Z'si (bağlanma pozunda yüz önü)
-      const yuk = (topB ? topB.position.clone() : new THREE.Vector3(0, 1, 0)).normalize();
-      const hq = new THREE.Quaternion(); headB.getWorldQuaternion(hq);
-      const on = new THREE.Vector3(0, 0, 1).applyQuaternion(hq.invert());
+      // (bu iskelette kafa tepesi kemiği yok: yukarı = modelin +Y'si, ön = modelin +Z'si; bağlanma pozunda baş diktir)
+      const hq = Y.root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(headB.getWorldQuaternion(new THREE.Quaternion())).invert();
+      const yuk = (topB ? topB.position.clone() : new THREE.Vector3(0, 1, 0).applyQuaternion(hq)).normalize();
+      const on = new THREE.Vector3(0, 0, 1).applyQuaternion(hq);
       on.addScaledVector(yuk, -on.dot(yuk)).normalize();
       const sag = new THREE.Vector3().crossVectors(yuk, on).normalize();
       let enUst = -Infinity;
@@ -1984,10 +2392,21 @@ function start(THREE) {
       headB.add(taban);
       // Bone: kafatasını üstten ve arkadan saran kırmızı silikon
       const bone = new THREE.Group();
-      const kabuk = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24, 0, TAU, 0, Math.PI * 0.6),
+      // Kabuk her yönde, o yöndeki en dış kafatası noktasının %4 dışından geçer: saç derisi hiçbir yerden taşmaz
+      const kafatasi = noktalar.map(p => { const q = p.clone().sub(merkez); return new THREE.Vector3(q.dot(sag), q.dot(yuk), q.dot(on)); }).filter(q => q.y > -0.3 * yan);
+      const kabukGeo = new THREE.SphereGeometry(1, 40, 24, 0, TAU, 0, Math.PI * 0.6).rotateX(-0.42);   // alın tarafı yukarıda, ense tarafı aşağıda
+      {
+        const kp = kabukGeo.attributes.position, yon = new THREE.Vector3();
+        for (let i = 0; i < kp.count; i++) {
+          yon.fromBufferAttribute(kp, i).normalize();
+          let r = 0; for (const q of kafatasi) r = Math.max(r, q.dot(yon));
+          r = r * 1.04 + yan * 0.02;
+          kp.setXYZ(i, yon.x * r, yon.y * r, yon.z * r);
+        }
+        kabukGeo.computeVertexNormals();
+      }
+      const kabuk = new THREE.Mesh(kabukGeo,
         new THREE.MeshPhysicalMaterial({ color: '#c8141b', roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.25 }));
-      kabuk.rotation.x = -0.42;                                   // alın tarafı yukarıda, ense tarafı aşağıda
-      kabuk.scale.set(yan * 1.06, yan * 1.08, derinR * 1.06);
       bone.add(kabuk);
       [-1, 1].forEach(s => {
         const l = new THREE.Mesh(new THREE.CircleGeometry(yan * 0.34, 28), logoMat);
@@ -2007,19 +2426,30 @@ function start(THREE) {
       taban.add(gozluk);
     }
 
-    // Balıklama: yüzme animasyonunun "kollar ileride, gövde düz" karesi (elin kalçadan en ileride olduğu an)
+    // Balıklama: yüzme animasyonunun "kollar ileride, gövde düz" karesi (elin ayaktan en ileride olduğu an)
     let suzulme = 0;
     {
-      const el = Y.kemik('mixamorig:RightHand'), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+      const el = Y.kemik(QUAT.el), ayak = Y.kemik('foot_r'), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
       let enIyi = -Infinity;
       Y.act.swim.setEffectiveWeight(1); if (Y.act.idle) Y.act.idle.setEffectiveWeight(0);
       for (let t = 0; t < Y.act.swim.getClip().duration; t += 0.05) {
         Y.act.swim.time = t; Y.mixer.update(0); Y.root.updateMatrixWorld(true);
-        el.getWorldPosition(v1); Y.hipsB.getWorldPosition(v2);
+        el.getWorldPosition(v1); ayak.getWorldPosition(v2);              // el en ileride, ayak en geride: gövde dümdüz
         const ileri = Y.holder.worldToLocal(v1.clone()).z - Y.holder.worldToLocal(v2.clone()).z;
         if (ileri > enIyi) { enIyi = ileri; suzulme = t; }
       }
     }
+    Y.suzulme = suzulme;
+    return Y;
+  }
+
+  function athleteKur() {
+    // --- Yüzücü: bone ve gözlük, kafatasının gerçek ölçüsüne göre ---
+    // Kafa kemiğine bağlı köşeler kemiğin kendi uzayında ölçülür: tepe yönü, ön yönü, yarıçap.
+    const Y = yuzucuKur(modeller.yuzucu, 'erkek'), suzulme = Y.suzulme;
+    // İkinci yüzücü (kadın) yan kulvarda; yüklenemediyse sahne tek yüzücüyle çalışır
+    const Y2 = modeller.yuzucu2 ? yuzucuKur(modeller.yuzucu2, 'kadin') : null;
+    if (Y2) { Y2.holder.position.x = KULVAR; Y2.act.idle.time = 1.2; }
 
     // --- Dövüşçü: kıyafet renkleri, kuşak, eldiven ---
     const D = hazirla(modeller.dovuscu);
@@ -2036,13 +2466,14 @@ function start(THREE) {
     });
     const renk = { kirmizi: new THREE.Color('#c9151b'), beyaz: new THREE.Color('#f2f1ec'), siyah: new THREE.Color('#17181c') };
 
-    hips.children.forEach(c => { if (c !== Y.holder && c !== D.holder) c.visible = false; });
+    hips.children.forEach(c => { if (c !== Y.holder && c !== D.holder && !(Y2 && c === Y2.holder)) c.visible = false; });
 
     athlete = {
       update(o) {
         const { dv, standW, tkW, kbW, dt, s } = o;
         const havuzda = standW < 0.5;
         Y.holder.visible = havuzda; D.holder.visible = !havuzda;
+        if (Y2) Y2.holder.visible = havuzda && s < 3.1;
         if (havuzda) {
           const wIdle = 1 - sm(0.1, 0.2, dv);
           const wSwim = 1 - wIdle;
@@ -2051,7 +2482,18 @@ function start(THREE) {
           if (dv < 0.62) { Y.act.swim.timeScale = 0; Y.act.swim.time = suzulme; }
           else Y.act.swim.timeScale = s > 2.1 ? 0.75 : 1;
           Y.mixer.update(dt);
+          Y.kalcaKilitle(wSwim);
           Y.zemineOtur(BLOCK_TOP, wIdle);
+          if (Y2 && Y2.holder.visible) {
+            // Yan kulvarda, yüzerken yarım boy geride; su altı bölümünde öne geçip kadrajdan çıkar (minder sahnesine tek sporcu kalır)
+            Y2.holder.position.z = -0.9 * sm(0.9, 1.3, s) + 16 * sm(2.45, 3.1, s);
+            Y2.act.idle.setEffectiveWeight(wIdle); Y2.act.swim.setEffectiveWeight(wSwim);
+            if (dv < 0.62) { Y2.act.swim.timeScale = 0; Y2.act.swim.time = Y2.suzulme; }
+            else Y2.act.swim.timeScale = s > 2.1 ? 0.68 : 0.9;       // kulaçlar birebir aynı anda atılmasın
+            Y2.mixer.update(dt);
+            Y2.kalcaKilitle(wSwim);
+            Y2.zemineOtur(BLOCK_TOP, wIdle);
+          }
           return wSwim * (1 - standW);
         }
         D.act.kick.setEffectiveWeight(tkW * 0.85);

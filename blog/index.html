@@ -9,7 +9,7 @@
 <meta name="description" content="Su korkusu, çocuklarda yüzmeye başlama yaşı, doğru teknik, taekwondo ve kickboks üzerine Baylık Akademi hocalarından yazılar.">
 <meta name="theme-color" content="#04263a">
 <!-- DEMO blog sayfası (statik). Yayında bu adres sunucu tarafında public/blog/index.php ve yazi.php ile üretilir. -->
-<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../img/logo-kulup.jpg" type="image/jpeg">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--red:#d71920;--ink:#0d0f13;--ink2:#292929;--muted:#6b6b6b;--paper:#ffffff;--soft:#f6f5f2;--line:#ececec;--sea:#0b7489;--sea-hi:#7ce6f1;--night:#04263a;--wa:#25d366;--wa-ink:#04240f;
@@ -140,7 +140,7 @@ footer a{color:#fff}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><svg width="40" height="40" aria-hidden="true"><use href="#i-logo"/></svg><span><b>Baylık Akademi</b><small>Spor Kulübü</small></span></a>
+    <a class="brand" href="../"><img src="../img/logo-kulup.jpg" alt="" width="40" height="40" style="border-radius:50%"><span><b>Baylık Akademi</b><small>Spor Kulübü</small></span></a>
     <nav aria-label="Site">
       <a href="../" class="hide-s">Ana sayfa</a>
       <a href="./" class="on">Blog</a>
@@ -237,7 +237,7 @@ function yazi(slug) {
       <a class="back" href="./">← Tüm yazılar</a>
       <h1>${esc(y.baslik)}</h1>
       <p class="lead">${esc(y.ozet)}</p>
-      <div class="byline"><svg width="44" height="44" aria-hidden="true"><use href="#i-logo"/></svg><div><b>Baylık Akademi</b><span>${esc(y.kategori)} · ${meta(y)}</span></div></div>
+      <div class="byline"><img src="../img/logo-kulup.jpg" alt="" width="44" height="44" style="border-radius:50%"><div><b>Baylık Akademi</b><span>${esc(y.kategori)} · ${meta(y)}</span></div></div>
     </header>
     <div class="art-cover">${kapak(y, true)}</div>
     <article class="prose">${y.govde}</article>

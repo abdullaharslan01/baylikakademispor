@@ -1,0 +1,5 @@
+Bu klasördeki model ve hareketler Quaternius'un iki ücretsiz paketinden alınmıştır:
+- Universal Base Characters [Standard]  (kadin.gltf, kadin.bin, kadin-ten.png, erkek.gltf, erkek.bin, erkek-ten.png, goz.png)
+- Universal Animation Library [Standard] (hareket.glb: Idle_Loop ve Swim_Fwd_Loop)
+Lisans: CC0 1.0 Universal (Public Domain Dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+Kaynak: https://quaternius.com
